@@ -1,3 +1,4 @@
+import FireAnimation from '@/components/fire-animation'
 import { SvgFire } from '@/components/SvgFire'
 import { cn } from '@/lib/utils'
 import type { PlayerRankStats } from '@/types/playerProfile'
@@ -193,9 +194,7 @@ export function PlayerStatsCards({ stats, loading, error }: PlayerStatsCardsProp
               aria-label={`Current points ${formatPoints(points)}`}
             >
               {onFire ? (
-                <span className="text-sm leading-none" aria-hidden>
-                  🔥
-                </span>
+                <FireAnimation className="h-auto w-4" />
               ) : (
                 <span className="size-2.5 rounded-full bg-foreground ring-2 ring-card" />
               )}
