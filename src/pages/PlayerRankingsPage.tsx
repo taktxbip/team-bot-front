@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { FitWidthText } from '@/components/FitWidthText'
+import { BirthdayCanvas } from '@/components/rankings/BirthdayCanvas'
 import { LastTenGames } from '@/components/rankings/LastTenGames'
 import { PlayerStatsCards } from '@/components/rankings/PlayerStatsCards'
 import { RankHistoryChart } from '@/components/rankings/RankHistoryChart'
 import { WinRateTable } from '@/components/rankings/WinRateTable'
 import { useEloHistory } from '@/hooks/useEloHistory'
+import { useIsBirthday } from '@/hooks/useIsBirthday'
 import { useLastTenGames } from '@/hooks/useLastTenGames'
 import { usePlayerStats } from '@/hooks/usePlayerStats'
 import { useRankings } from '@/hooks/useRankings'
@@ -38,9 +40,11 @@ export function PlayerRankingsPage() {
     error: playerStatsError,
   } = usePlayerStats(playerName || undefined)
   const { rankings } = useRankings()
-  const flag = rankings.find(
+  const player = rankings.find(
     (entry) => entry.name.toLowerCase() === playerName.toLowerCase(),
-  )?.flag
+  )
+  const flag = player?.flag
+  const isBirthday = useIsBirthday(player?.birthday)
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const watermarkRef = useRef<HTMLDivElement>(null)
@@ -97,6 +101,7 @@ export function PlayerRankingsPage() {
 
   return (
     <div ref={scrollRef} className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
+      {isBirthday && <BirthdayCanvas />}
       <div
         ref={watermarkRef}
         className="pointer-events-none absolute inset-x-0 top-0 z-0 origin-top select-none overflow-hidden px-5 will-change-transform md:px-8"

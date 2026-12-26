@@ -6,5 +6,6 @@ export type RankingEntry = {
   change: number
   changeElo: number
   onFire: boolean
+  birthday: string | null
 }
 
